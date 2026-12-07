@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Draws the ring cursors: a coloured ring with a see-through fill, a dot in the middle and a
-dark edge, so it
-shows on light and dark ground. Writes one .cur per colour (32-128 px, PNG images, hotspot
+"""Draws the ring cursors: a thick coloured ring with a see-through fill, a white square in the
+middle, a thin dark edge and a soft glow, so it shows on light and dark ground. Writes one .cur per colour (32-128 px, PNG images, hotspot
 on the dot) into cursors/, and media/preview.png for the store. Standard library only."""
 import math, os, struct, zlib
 
@@ -11,7 +10,7 @@ COLOURS = {
 }
 SIZES = [32, 48, 64, 96, 128]
 SS = 4  # samples per pixel each way
-FILL = 0.25  # opacity of the tint inside the ring
+FILL = 0.55  # opacity of the tint inside the ring
 
 def png(w, h, rgba):
     raw = b"".join(b"\0" + bytes(rgba[y * w * 4:(y + 1) * w * 4]) for y in range(h))
@@ -22,32 +21,46 @@ def png(w, h, rgba):
 
 def draw(s, colour):
     h = s // 2
-    c = h + 0.5                        # centre on the hotspot pixel
-    r_mid, half = 0.36 * s, max(1.2, 0.045 * s)   # ring centre line and half thickness
-    dot = max(1.4, 0.065 * s)
-    edge = max(1.0, 0.03 * s)          # dark edge width
+    c = h + 0.5                         # centre on the hotspot pixel
+    r_out = 0.40 * s                    # outer edge of the ring
+    r_in = r_out - max(2.0, 0.10 * s)   # inner edge of the ring
+    edge = max(1.0, 0.025 * s)          # thin dark outline outside the ring
+    glow = max(1.5, 0.07 * s)           # soft glow beyond the outline
+    sq = max(1.0, 0.04 * s)             # half size of the white centre square
+    sq_rim = max(1.0, 0.02 * s)         # coloured rim round the square
+    deep = [ch * 0.8 for ch in colour]  # the fill is a deeper shade of the ring
+    white = (255, 255, 255)
     out = []
     for y in range(s):
         for x in range(s):
-            col = dark = fill = 0
+            pr = pg = pb = pa = 0.0     # premultiplied sums over the samples
             for j in range(SS):
                 for i in range(SS):
-                    d = math.hypot(x + (i + .5) / SS - c, y + (j + .5) / SS - c)
-                    ring = abs(d - r_mid)
-                    if ring <= half or d <= dot:
-                        col += 1
-                    elif ring <= half + edge or d <= dot + edge:
-                        dark += 1
-                    elif d < r_mid:
-                        fill += 1
+                    dx = x + (i + .5) / SS - c
+                    dy = y + (j + .5) / SS - c
+                    d = math.hypot(dx, dy)
+                    box = max(abs(dx), abs(dy))
+                    if box <= sq:
+                        rgb, a = white, 1.0
+                    elif box <= sq + sq_rim:
+                        rgb, a = colour, 1.0
+                    elif d <= r_in:
+                        rgb, a = deep, FILL + 0.15 * (1 - d / r_in)   # a touch lighter in the middle
+                    elif d <= r_out:
+                        rgb, a = colour, 1.0
+                    elif d <= r_out + edge:
+                        rgb, a = (0, 0, 0), 0.85
+                    elif d <= r_out + edge + glow:
+                        t = 1 - (d - r_out - edge) / glow
+                        rgb, a = colour, 0.45 * t * t
+                    else:
+                        continue
+                    pr += rgb[0] * a; pg += rgb[1] * a; pb += rgb[2] * a; pa += a
             n = SS * SS
-            a_col, a_dark, a_fill = col / n, dark / n * 0.8, fill / n * FILL
-            a = a_col + a_dark + a_fill
-            if a == 0:
+            if pa == 0:
                 out += [0, 0, 0, 0]
                 continue
-            rgb = [round(ch * (a_col + a_fill) / a) for ch in colour]   # dark edge is black
-            out += rgb + [round(a * 255)]
+            out += [round(pr / pa), round(pg / pa), round(pb / pa), round(pa / n * 255)]
     return png(s, s, out)
 
 def cur(images):
