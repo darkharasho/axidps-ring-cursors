@@ -26,8 +26,8 @@ def draw(s, colour):
     r_in = r_out - max(2.0, 0.10 * s)   # inner edge of the ring
     edge = max(1.0, 0.025 * s)          # thin dark outline outside the ring
     glow = max(1.5, 0.07 * s)           # soft glow beyond the outline
-    sq = max(0.75, 0.022 * s)            # half size of the white centre square
-    sq_rim = max(0.75, 0.015 * s)        # coloured rim round the square
+    sq = max(0.5, 0.012 * s)            # half size of the white centre square
+    sq_rim = max(0.5, 0.01 * s)        # coloured rim round the square
     deep = [ch * 0.8 for ch in colour]  # the fill is a deeper shade of the ring
     white = (255, 255, 255)
     out = []
