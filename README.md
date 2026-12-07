@@ -1,6 +1,6 @@
 # Ring cursors
 
-A cursor pack for AxiDPS: a ring with a see-through tinted fill, a soft glow and a white square in the middle and a dot in the middle, so you can always find your cursor in a busy fight. It comes in six colours: white, yellow, cyan, red, green and magenta. Each has a dark edge, so it shows on bright and dark ground alike.
+A cursor pack for AxiDPS: a thick ring with a see-through tinted fill, a soft glow and a white square in the middle, so you can always find your cursor in a busy fight. It comes in six colours: white, yellow, cyan, red, green and magenta. Each has a dark edge, so it shows on bright and dark ground alike.
 
 ![The six ring cursors on dark and light ground](media/preview.png)
 
