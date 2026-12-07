@@ -1,0 +1,17 @@
+{
+  "id": "darkharasho.ring-cursors",
+  "name": "Ring cursors",
+  "version": "1.0.0",
+  "author": "darkharasho",
+  "api": 1,
+  "summary": "Ring and dot cursors in six colours",
+  "cursors": [
+    "cursors/Ring White.cur",
+    "cursors/Ring Yellow.cur",
+    "cursors/Ring Cyan.cur",
+    "cursors/Ring Red.cur",
+    "cursors/Ring Green.cur",
+    "cursors/Ring Magenta.cur"
+  ],
+  "windows": []
+}
