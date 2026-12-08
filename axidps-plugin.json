@@ -1,10 +1,10 @@
 {
   "id": "darkharasho.ring-cursors",
   "name": "Ring cursors",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "darkharasho",
   "api": 1,
-  "summary": "Ring cursors for every game cursor, with six pointer colours",
+  "summary": "Every cursor a ring, six pointer colours",
   "cursors": [
     "cursors/Pointer White.cur",
     "cursors/Pointer Yellow.cur",
